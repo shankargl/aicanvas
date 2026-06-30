@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Air Canvas — Base Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #252525;
+  --text-primary: #f0f0f0;
+  --text-secondary: #888;
+  --accent: #00bbff;
+  --accent-hover: #33ccff;
+  --danger: #ff4444;
+  --success: #00cc44;
+  --border: #333;
+  --radius: 8px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.5);
+  --transition: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── Buttons ───────────────────────────────────────────────────── */
+button {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  transition: var(--transition);
+}
+
+button:hover { opacity: 0.85; }
+button:active { transform: scale(0.95); }
+
+/* ─── Inputs ────────────────────────────────────────────────────── */
+input[type="text"] {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+/* ─── Utility ───────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.sep { color: var(--border); margin: 0 8px; }

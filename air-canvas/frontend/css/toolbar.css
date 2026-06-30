@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Air Canvas — Toolbar Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+#toolbar {
+  width: 52px;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  gap: 4px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-group:last-child { border-bottom: none; }
+
+.tool-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.tool-btn {
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.tool-btn:hover {
+  background: var(--bg-tertiary);
+}
+
+.tool-btn.active {
+  background: var(--accent);
+  color: #000;
+}
+
+.tool-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* ─── Color Palette ─────────────────────────────────────────────── */
+#color-palette {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  padding: 4px;
+}
+
+.color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+}
+
+.color-swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+/* ─── Brush Size Slider ─────────────────────────────────────────── */
+input[type="range"]#brush-size {
+  width: 32px;
+  height: 80px;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: slider-vertical;
+  -webkit-appearance: slider-vertical;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]#brush-size::-webkit-slider-runnable-track {
+  width: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+input[type="range"]#brush-size::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+#size-display {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}

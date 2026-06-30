@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Air Canvas — Canvas / Video Layout
+   ═══════════════════════════════════════════════════════════════════ */
+
+#app-container {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 36px);  /* below status bar */
+  position: relative;
+}
+
+#canvas-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Both canvases are stacked absolutely */
+#video-canvas,
+#draw-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Video canvas (mirrored webcam) sits behind */
+#video-canvas {
+  z-index: 1;
+  opacity: 0.6;
+  border-radius: var(--radius);
+}
+
+/* Drawing canvas sits on top */
+#draw-canvas {
+  z-index: 2;
+  cursor: none;
+}
+
+/* Fingertip cursor */
+#cursor-overlay {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: none;
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 0.15s, height 0.15s;
+}
+
+/* ─── Placeholder when no video ────────────────────────────────── */
+#canvas-wrapper::before {
+  content: "Waiting for camera...";
+  position: absolute;
+  color: var(--text-secondary);
+  font-size: 18px;
+  z-index: 0;
+  transition: opacity 0.5s;
+}
+
+#canvas-wrapper.has-video::before {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Canvas — Virtual Hand Writing Board</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/canvas.css" />
+  <link rel="stylesheet" href="/static/css/toolbar.css" />
+  <link rel="stylesheet" href="/static/css/animations.css" />
+</head>
+<body>
+
+  <!-- ─── Status Bar ──────────────────────────────────────────────── -->
+  <header id="status-bar">
+    <span class="status-indicator" id="conn-indicator">●</span>
+    <span id="conn-text">Disconnected</span>
+    <span class="sep">|</span>
+    <span>FPS: <span id="fps-display">0</span></span>
+    <span class="sep">|</span>
+    <span id="mode-display">Idle</span>
+    <span class="sep">|</span>
+    <span>Hand: <span id="hand-status">—</span></span>
+  </header>
+
+  <!-- ─── Main Content ────────────────────────────────────────────── -->
+  <main id="app-container">
+
+    <!-- Video / Canvas Layer -->
+    <section id="canvas-wrapper">
+      <!-- Drawing canvas (on top) -->
+      <canvas id="draw-canvas"></canvas>
+      <!-- Video display (behind) -->
+      <canvas id="video-canvas"></canvas>
+      <!-- Fingertip cursor overlay -->
+      <div id="cursor-overlay"></div>
+    </section>
+
+    <!-- ─── Toolbar ──────────────────────────────────────────────── -->
+    <aside id="toolbar">
+      <div class="tool-group">
+        <button class="tool-btn active" data-tool="pen" title="Pen (index finger up)">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Eraser (fist)">
+          <svg viewBox="0 0 24 24"><path d="M15.14 3c-.51 0-1.02.2-1.41.59L2.59 14.73c-.78.78-.78 2.05 0 2.83l5.98 5.98c.78.78 2.05.78 2.83 0L22.41 12.3c.39-.39.59-.9.59-1.41V5c0-1.1-.9-2-2-2h-5.86zM16 13.17L13.17 16 10 12.83 6.83 16 4 13.17 7.17 10 4 6.83 6.83 4 10 7.17 13.17 4 16 6.83 12.83 10 16 13.17z"/></svg>
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <button class="tool-btn" data-tool="undo" title="Undo (victory sign)">
+          <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="redo" title="Redo">
+          <svg viewBox="0 0 24 24"><path d="M18.4 10.6C16.55 9 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.06-5.5 7.6-5.5 1.96 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <button class="tool-btn" data-tool="clear" title="Clear (open palm)">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="save" title="Save (thumbs up)">
+          <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        </button>
+      </div>
+
+      <div class="tool-group color-pickers">
+        <span class="tool-label">Color</span>
+        <div id="color-palette">
+          <button class="color-swatch" style="background:#fff" data-color="#FFFFFF"></button>
+          <button class="color-swatch" style="background:#ff4444" data-color="#FF4444"></button>
+          <button class="color-swatch" style="background:#ff8800" data-color="#FF8800"></button>
+          <button class="color-swatch" style="background:#ffdd00" data-color="#FFDD00"></button>
+          <button class="color-swatch" style="background:#00cc44" data-color="#00CC44"></button>
+          <button class="color-swatch" style="background:#00bbff" data-color="#00BBFF"></button>
+          <button class="color-swatch" style="background:#4444ff" data-color="#4444FF"></button>
+          <button class="color-swatch" style="background:#cc44ff" data-color="#CC44FF"></button>
+          <button class="color-swatch active" style="background:#ffffff" data-color="#FFFFFF"></button>
+          <button class="color-swatch" style="background:#000000" data-color="#000000"></button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <span class="tool-label">Size</span>
+        <input type="range" id="brush-size" min="2" max="50" value="4" />
+        <span id="size-display">4</span>
+      </div>
+
+      <div class="tool-group">
+        <button class="tool-btn" data-tool="fullscreen" title="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ─── Modal Container ─────────────────────────────────────────── -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <h3 id="modal-title">Save Drawing</h3>
+      <p id="modal-message">Enter a filename for your drawing.</p>
+      <input type="text" id="modal-input" placeholder="my_drawing" />
+      <div class="modal-actions">
+        <button id="modal-cancel">Cancel</button>
+        <button id="modal-confirm" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Toast Container ─────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- ─── Scripts ─────────────────────────────────────────────────── -->
+  <script src="/static/js/utils/helpers.js"></script>
+  <script src="/static/js/utils/interpolator.js"></script>
+  <script src="/static/js/gesture/interpreter.js"></script>
+  <script src="/static/js/websocket/client.js"></script>
+  <script src="/static/js/canvas/brush.js"></script>
+  <script src="/static/js/canvas/history.js"></script>
+  <script src="/static/js/canvas/renderer.js"></script>
+  <script src="/static/js/ui/toolbar.js"></script>
+  <script src="/static/js/ui/status.js"></script>
+  <script src="/static/js/ui/modal.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
